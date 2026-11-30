@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiMail, FiMapPin, FiPhone, FiArrowRight } from "react-icons/fi";
+import FadeIn from "../components/FadeIn";
 import PageIntro from "../components/PageIntro";
-import Reveal from "../components/Reveal";
 
 const contactMethods = [
   {
@@ -53,21 +53,26 @@ export default function ContactPage() {
         title="Tell us what your operation needs to move."
         description="Submit cargo tonnages, transport routes, and schedule timelines. Our engineering and dispatch team will evaluate feasibility and deliver a structured quotation."
         image="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2200&q=85"
+        disableReveal
       />
 
       <section className="bg-white py-16 sm:py-20 border-t border-slate-100">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Form */}
-          <Reveal as="div" className="lg:col-span-7" stagger={0.08}>
+          <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
               Technical Assessment Desk
             </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Request an Operational Quote
-            </h2>
-            <p className="mt-3 text-base text-slate-500">
-              Provide cargo dimensions, estimated weight, origin/destination points, and any site-specific access constraints.
-            </p>
+            <FadeIn>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                Request an Operational Quote
+              </h2>
+            </FadeIn>
+            <FadeIn>
+              <p className="mt-3 text-base text-slate-500">
+                Provide cargo dimensions, estimated weight, origin/destination points, and any site-specific access constraints.
+              </p>
+            </FadeIn>
 
             <form
               onSubmit={handleSubmit}
@@ -167,55 +172,56 @@ export default function ContactPage() {
                 </div>
               )}
             </form>
-          </Reveal>
+          </div>
 
           {/* Sidebar */}
-          <Reveal
-            as="aside"
-            className="lg:col-span-5 space-y-6"
-            stagger={0.1}
-          >
+          <aside className="lg:col-span-5 space-y-6">
             <div className="rounded-2xl border border-slate-100 bg-white p-7 sm:p-8 shadow-lg shadow-slate-100/60">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
                 Direct Contact
               </span>
-              <h3 className="mt-2 text-2xl font-bold text-slate-900">
-                Reach Operations Desk
-              </h3>
+              <FadeIn>
+                <h3 className="mt-2 text-2xl font-bold text-slate-900">
+                  Reach Operations Desk
+                </h3>
+              </FadeIn>
               
-              <Reveal as="div" className="mt-6 space-y-6" stagger={0.1}>
+              <div className="mt-6 space-y-6">
                 {contactMethods.map(({ icon: Icon, label, value, href }) => (
-                  <div
-                    key={label}
-                    className="flex gap-4 border-t border-slate-100 pt-5"
-                  >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                      <Icon aria-hidden="true" className="size-5" />
+                  <FadeIn key={label}>
+                    <div className="flex gap-4 border-t border-slate-100 pt-5">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                        <Icon aria-hidden="true" className="size-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                          {label}
+                        </p>
+                        {href ? (
+                          <a
+                            href={href}
+                            className="mt-1 block text-sm font-semibold text-slate-900 transition-colors hover:text-blue-600"
+                          >
+                            {value}
+                          </a>
+                        ) : (
+                          <p className="mt-1 text-sm font-medium leading-relaxed text-slate-700">
+                            {value}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        {label}
-                      </p>
-                      {href ? (
-                        <a
-                          href={href}
-                          className="mt-1 block text-sm font-semibold text-slate-900 transition-colors hover:text-blue-600"
-                        >
-                          {value}
-                        </a>
-                      ) : (
-                        <p className="mt-1 text-sm font-medium leading-relaxed text-slate-700">{value}</p>
-                      )}
-                    </div>
-                  </div>
+                  </FadeIn>
                 ))}
-              </Reveal>
+              </div>
             </div>
 
-            <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-6 text-xs leading-relaxed text-slate-500">
-              <span className="font-semibold text-slate-800">Expedited Assessment Tip:</span> Providing accurate length x width x height dimensions and gross tonnages allows our engineers to immediately identify required axle configurations and bridge permits.
-            </div>
-          </Reveal>
+            <FadeIn>
+              <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-6 text-xs leading-relaxed text-slate-500">
+                <span className="font-semibold text-slate-800">Expedited Assessment Tip:</span> Providing accurate length x width x height dimensions and gross tonnages allows our engineers to immediately identify required axle configurations and bridge permits.
+              </div>
+            </FadeIn>
+          </aside>
         </div>
       </section>
     </div>
