@@ -10,6 +10,7 @@ export default function NotFoundPage() {
         title="This logistics route is off the map."
         description="The page you requested may have moved or been updated. Return to the homepage or navigate to our services."
         image="https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?auto=format&fit=crop&w=2200&q=85"
+        disableReveal
       />
       <section className="bg-white py-14 border-t border-slate-100">
         <div className="container-x">

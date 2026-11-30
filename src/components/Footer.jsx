@@ -36,7 +36,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-navy-900 bg-navy-950 text-steel-200">
       <div className="container-x py-14 sm:py-16">
-        <div className="grid gap-10 pb-12 md:grid-cols-2 xl:grid-cols-5 border-b border-navy-900">
+        <div
+          className="grid gap-10 pb-12 md:grid-cols-2 xl:grid-cols-5 border-b border-navy-900"
+        >
           <div className="space-y-5 xl:col-span-2">
             <Link
               to="/"
@@ -90,7 +92,9 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-steel-400">
+        <div
+          className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-steel-400"
+        >
           <p>
             © {new Date().getFullYear()} Kobbs Global Services Nigeria Limited. Established 1997.
           </p>

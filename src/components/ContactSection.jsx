@@ -1,4 +1,5 @@
 import { FiArrowRight, FiPhone, FiMail, FiMapPin } from "react-icons/fi";
+import FadeIn from "./FadeIn";
 
 const contactDetails = [
   {
@@ -33,12 +34,16 @@ export default function ContactSection() {
             <span className="inline-flex items-center gap-2 rounded-[var(--radius-card)] border border-navy-700 bg-navy-800 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-steel-200">
               Dispatch & Assessment
             </span>
-            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to mobilize your next industrial project?
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-steel-400 sm:text-lg">
-              Share your heavy-lift specifications, road transport route, or rig mobilization schedule. Our technical logistics team will evaluate the requirements and deliver an actionable technical quote.
-            </p>
+            <FadeIn>
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Ready to mobilize your next industrial project?
+              </h2>
+            </FadeIn>
+            <FadeIn>
+              <p className="mt-4 text-base leading-relaxed text-steel-400 sm:text-lg">
+                Share your heavy-lift specifications, road transport route, or rig mobilization schedule. Our technical logistics team will evaluate the requirements and deliver an actionable technical quote.
+              </p>
+            </FadeIn>
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -58,23 +63,29 @@ export default function ContactSection() {
             </div>
 
             <div className="mt-12 grid gap-6 border-t border-navy-800 pt-8 sm:grid-cols-3">
-              {contactDetails.map(({ icon: Icon, label, value, href }) => (
-                <div key={label} className="space-y-1.5">
-                  <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-steel-400">
-                    <Icon aria-hidden="true" className="size-3.5 text-accent" />
-                    {label}
-                  </p>
-                  {href ? (
-                    <a
-                      href={href}
-                      className="block text-sm font-semibold text-steel-200 transition-colors hover:text-white focus-visible:outline-1 focus-visible:outline-accent"
-                    >
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="text-sm font-medium text-steel-400 leading-relaxed">{value}</p>
-                  )}
-                </div>
+              {contactDetails.map(({ icon: Icon, label, value, href }, index) => (
+                <FadeIn
+                  key={label}
+                  delay={Math.min((index % 3) * 0.1, 0.3)}
+                  className="h-full"
+                >
+                  <div className="h-full space-y-1.5">
+                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-steel-400">
+                      <Icon aria-hidden="true" className="size-3.5 text-accent" />
+                      {label}
+                    </p>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="block text-sm font-semibold text-steel-200 transition-colors hover:text-white focus-visible:outline-1 focus-visible:outline-accent"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-sm font-medium text-steel-400 leading-relaxed">{value}</p>
+                    )}
+                  </div>
+                </FadeIn>
               ))}
             </div>
           </div>

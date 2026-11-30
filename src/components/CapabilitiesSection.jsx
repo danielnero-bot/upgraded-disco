@@ -1,5 +1,6 @@
 import { FiArrowRight, FiCheck, FiMap, FiTruck, FiTool, FiAnchor } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import FadeIn from "./FadeIn";
 
 const capabilities = [
   {
@@ -42,14 +43,18 @@ export default function CapabilitiesSection() {
               <span className="size-1.5 rounded-full bg-accent" />
               <span>Operational Excellence</span>
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-              Engineered transportation for energy and infrastructure.
-            </h2>
+            <FadeIn>
+              <h2 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+                Engineered transportation for energy and infrastructure.
+              </h2>
+            </FadeIn>
           </div>
           <div className="space-y-4 text-base leading-relaxed text-steel-600 lg:col-span-7">
-            <p>
-              Kobbs Global Services Nigeria Limited provides mission-critical overland haulage, precision heavy lift, and integrated oilfield logistics for energy operators and contractors. Headquartered in Port Harcourt, we coordinate complex freight movements where oversized cargo and tight schedules require uncompromising precision.
-            </p>
+            <FadeIn>
+              <p>
+                Kobbs Global Services Nigeria Limited provides mission-critical overland haulage, precision heavy lift, and integrated oilfield logistics for energy operators and contractors. Headquartered in Port Harcourt, we coordinate complex freight movements where oversized cargo and tight schedules require uncompromising precision.
+              </p>
+            </FadeIn>
             <div>
               <Link
                 to="/about"
@@ -63,30 +68,33 @@ export default function CapabilitiesSection() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {capabilities.map(({ icon: Icon, number, title, description, outcome }) => (
-            <article
+          {capabilities.map(({ icon: Icon, number, title, description, outcome }, index) => (
+            <FadeIn
               key={number}
-              className="group flex min-h-72 flex-col justify-between rounded-[var(--radius-card)] border border-steel-200 bg-white p-7 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-navy-700 hover:shadow-sm"
+              delay={Math.min((index % 4) * 0.1, 0.3)}
+              className="h-full"
             >
-              <div>
-                <div className="mb-6 flex size-12 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900 transition-colors group-hover:bg-navy-900 group-hover:text-white">
-                  <Icon aria-hidden="true" className="size-6" />
+              <article className="group h-full flex min-h-72 flex-col justify-between rounded-[var(--radius-card)] border border-steel-200 bg-white p-7 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-navy-700 hover:shadow-sm">
+                <div>
+                  <div className="mb-6 flex size-12 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900 transition-colors group-hover:bg-navy-900 group-hover:text-white">
+                    <Icon aria-hidden="true" className="size-6" />
+                  </div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-steel-400">
+                    Capability / {number}
+                  </span>
+                  <h3 className="mt-2 text-lg font-bold leading-snug text-navy-900">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-steel-600">
+                    {description}
+                  </p>
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-steel-400">
-                  Capability / {number}
-                </span>
-                <h3 className="mt-2 text-lg font-bold leading-snug text-navy-900">
-                  {title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-steel-600">
-                  {description}
-                </p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-steel-200 pt-4 text-xs font-bold uppercase tracking-wider text-navy-800">
-                <span>{outcome}</span>
-                <FiCheck aria-hidden="true" className="size-4 text-navy-700" />
-              </div>
-            </article>
+                <div className="mt-6 flex items-center justify-between border-t border-steel-200 pt-4 text-xs font-bold uppercase tracking-wider text-navy-800">
+                  <span>{outcome}</span>
+                  <FiCheck aria-hidden="true" className="size-4 text-navy-700" />
+                </div>
+              </article>
+            </FadeIn>
           ))}
         </div>
       </div>
