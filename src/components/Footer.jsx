@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import logo from "../assets/logo1.png";
 import { FiArrowUpRight } from "react-icons/fi";
-import Reveal from "./Reveal";
 
 const footerGroups = [
   {
@@ -37,10 +36,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-navy-900 bg-navy-950 text-steel-200">
       <div className="container-x py-14 sm:py-16">
-        <Reveal
-          as="div"
+        <div
           className="grid gap-10 pb-12 md:grid-cols-2 xl:grid-cols-5 border-b border-navy-900"
-          stagger={0.1}
         >
           <div className="space-y-5 xl:col-span-2">
             <Link
@@ -93,10 +90,9 @@ export default function Footer() {
               </nav>
             </div>
           ))}
-        </Reveal>
+        </div>
 
-        <Reveal
-          as="div"
+        <div
           className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-steel-400"
         >
           <p>
@@ -114,7 +110,7 @@ export default function Footer() {
               <FiArrowUpRight className="size-3" />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </div>
     </footer>
   );

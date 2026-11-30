@@ -1,6 +1,6 @@
 import { FiArrowRight, FiCompass, FiShield, FiTruck } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import Reveal from "./Reveal";
+import FadeIn from "./FadeIn";
 import heroVideo from "../assets/designarena_video_4piic8up.mp4";
 
 // Rule 6: Render stats strip only behind SHOW_STATS constant set to false
@@ -39,12 +39,7 @@ export default function HeroSection() {
       <div
         className="relative isolate flex min-h-[36rem] items-center overflow-hidden bg-navy-950 pb-20 pt-28 sm:min-h-[40rem] sm:pb-24 sm:pt-36 lg:min-h-[44rem]"
       >
-        <Reveal
-          as="video"
-          variant="scale-in"
-          trigger="mount"
-          duration={0.9}
-          delay={0.05}
+        <video
           src={heroVideo}
           autoPlay
           muted
@@ -56,12 +51,7 @@ export default function HeroSection() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/85 via-navy-950/55 to-navy-950/15" />
 
         <div className="container-x relative z-10 w-full">
-          <Reveal
-            as="div"
-            className="max-w-3xl"
-            trigger="mount"
-            stagger={0.12}
-          >
+          <div className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-[var(--radius-card)] border border-white/30 bg-navy-950/35 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-xs backdrop-blur-sm">
               <span className="size-1.5 rounded-full bg-accent" />
               <span>Port Harcourt · Onne · Nigeria</span>
@@ -96,18 +86,14 @@ export default function HeroSection() {
                 />
               </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
 
       <div className="container-x pb-20 sm:pb-28 lg:pb-32">
         {/* Optional Stats Strip (Behind SHOW_STATS constant per Rule 6) */}
         {SHOW_STATS && (
-          <Reveal
-            as="div"
-            className="mt-14 grid grid-cols-2 gap-4 rounded-[var(--radius-card)] border border-steel-200 bg-steel-50 p-6 sm:grid-cols-4"
-            stagger={0.1}
-          >
+          <div className="mt-14 grid grid-cols-2 gap-4 rounded-[var(--radius-card)] border border-steel-200 bg-steel-50 p-6 sm:grid-cols-4">
             {statsPlaceholders.map((stat) => (
               <div key={stat.label} className="text-center">
                 {/* TODO: confirm with client */}
@@ -119,35 +105,34 @@ export default function HeroSection() {
                 </p>
               </div>
             ))}
-          </Reveal>
+          </div>
         )}
 
         {/* Operational Highlights Cards */}
-        <Reveal
-          as="div"
-          className="mt-16 grid gap-4 sm:grid-cols-3"
-          stagger={0.1}
-        >
-          {operationalFacts.map(({ icon: Icon, label, value, detail }) => (
-            <div
+        <div className="mt-16 grid gap-4 sm:grid-cols-3">
+          {operationalFacts.map(({ icon: Icon, label, value, detail }, index) => (
+            <FadeIn
               key={label}
-              className="group rounded-[var(--radius-card)] border border-steel-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-700"
+              delay={Math.min((index % 3) * 0.1, 0.3)}
+              className="h-full"
             >
-              <div className="mb-3.5 inline-flex size-10 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900 transition-colors group-hover:bg-navy-900 group-hover:text-white">
-                <Icon aria-hidden="true" className="size-5" />
+              <div className="group h-full rounded-[var(--radius-card)] border border-steel-200 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-700">
+                <div className="mb-3.5 inline-flex size-10 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900 transition-colors group-hover:bg-navy-900 group-hover:text-white">
+                  <Icon aria-hidden="true" className="size-5" />
+                </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-navy-700">
+                  {label}
+                </p>
+                <h3 className="mt-1.5 text-sm font-bold leading-snug text-navy-900">
+                  {value}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-steel-600">
+                  {detail}
+                </p>
               </div>
-              <p className="text-xs font-bold uppercase tracking-wider text-navy-700">
-                {label}
-              </p>
-              <h3 className="mt-1.5 text-sm font-bold leading-snug text-navy-900">
-                {value}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-steel-600">
-                {detail}
-              </p>
-            </div>
+            </FadeIn>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

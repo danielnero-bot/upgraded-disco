@@ -28,10 +28,10 @@ function HomePage() {
     <main>
       <HeroSection />
       <CapabilitiesSection />
-      <ServicesSection />
+      <ServicesSection useFadeIn />
       <WhyChooseUsSection />
-      <ProjectsSection />
-      <SafetySection />
+      <ProjectsSection useFadeIn />
+      <SafetySection useFadeIn />
       <ContactSection />
     </main>
   );

@@ -6,6 +6,7 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import FadeIn from "./FadeIn";
 import Reveal from "./Reveal";
 
 const safeguards = [
@@ -33,85 +34,132 @@ const documents = [
   "Nigerian Content Compliance Dossier",
 ];
 
-export default function SafetySection() {
+export default function SafetySection({ useFadeIn = false }) {
+  const BannerWrapper = useFadeIn ? "div" : Reveal;
+  const BannerCopy = useFadeIn ? FadeIn : Reveal;
+  const HeadingWrapper = useFadeIn ? "div" : Reveal;
+  const SafeguardList = useFadeIn ? "div" : Reveal;
+  const ComplianceAside = useFadeIn ? "aside" : Reveal;
+
   return (
     <section id="safety" className="border-y border-steel-200 bg-steel-50 py-24 lg:py-32">
       <div className="container-x">
         {/* Banner */}
-        <Reveal
-          as="div"
+        <BannerWrapper
+          {...(!useFadeIn ? { as: "div", stagger: 0.08 } : {})}
           className="mb-12 flex flex-col gap-4 rounded-[var(--radius-card)] border border-steel-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between"
-          stagger={0.08}
         >
           <div className="flex items-center gap-3.5">
             <div className="flex size-11 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900">
               <FiShield aria-hidden="true" className="size-6 shrink-0" />
             </div>
-            <Reveal as="div" stagger={0.08}>
+            <BannerCopy {...(!useFadeIn ? { as: "div", stagger: 0.08 } : {})}>
               <p className="text-base font-bold text-navy-900">
                 Safety First · Operational Integrity · Zero-Harm Mandate
               </p>
               <p className="text-xs text-steel-600">
                 Every mile surveyed, every lift calculated, zero compromise.
               </p>
-            </Reveal>
+            </BannerCopy>
           </div>
           <span className="w-fit rounded-[var(--radius-card)] border border-steel-200 bg-steel-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy-800 shadow-xs">
             Zero-Harm Policy
           </span>
-        </Reveal>
+        </BannerWrapper>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="space-y-6 lg:col-span-7">
-            <Reveal as="div" stagger={0.08}>
+            <HeadingWrapper {...(!useFadeIn ? { as: "div", stagger: 0.08 } : {})}>
               <div className="mb-3 inline-flex items-center gap-2 rounded-[var(--radius-card)] border border-steel-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy-800 shadow-xs">
                 <span className="size-1.5 rounded-full bg-accent" />
                 <span>Field HSE Governance</span>
               </div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
-                Rigorous safety standards on every haul and lift
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-steel-600">
-                In heavy industrial transport and engineered craneage, safety is the prerequisite for all operations. We combine systematic risk engineering, strict equipment certifications, and trained personnel.
-              </p>
-            </Reveal>
+              {useFadeIn ? (
+                <FadeIn>
+                  <h2 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+                    Rigorous safety standards on every haul and lift
+                  </h2>
+                </FadeIn>
+              ) : (
+                <h2 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+                  Rigorous safety standards on every haul and lift
+                </h2>
+              )}
+              {useFadeIn ? (
+                <FadeIn>
+                  <p className="mt-4 text-base leading-relaxed text-steel-600">
+                    In heavy industrial transport and engineered craneage, safety is the prerequisite for all operations. We combine systematic risk engineering, strict equipment certifications, and trained personnel.
+                  </p>
+                </FadeIn>
+              ) : (
+                <p className="mt-4 text-base leading-relaxed text-steel-600">
+                  In heavy industrial transport and engineered craneage, safety is the prerequisite for all operations. We combine systematic risk engineering, strict equipment certifications, and trained personnel.
+                </p>
+              )}
+            </HeadingWrapper>
 
-            <Reveal as="div" className="space-y-4" stagger={0.1}>
-              {safeguards.map(({ icon: Icon, title, text }) => (
-                <article
-                  key={title}
-                  className="flex gap-4 rounded-[var(--radius-card)] border border-steel-200 bg-white p-5 shadow-xs transition-all duration-200 hover:border-navy-700"
-                >
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-navy-900">
-                      {title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-steel-600">
-                      {text}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </Reveal>
+            <SafeguardList
+              {...(!useFadeIn ? { as: "div", stagger: 0.1 } : {})}
+              className="space-y-4"
+            >
+              {safeguards.map(({ icon: Icon, title, text }) => {
+                const card = (
+                  <article
+                    key={useFadeIn ? undefined : title}
+                    className="flex gap-4 rounded-[var(--radius-card)] border border-steel-200 bg-white p-5 shadow-xs transition-all duration-200 hover:border-navy-700"
+                  >
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-card)] bg-steel-100 text-navy-900">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-navy-900">
+                        {title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-steel-600">
+                        {text}
+                      </p>
+                    </div>
+                  </article>
+                );
+                return useFadeIn ? (
+                  <FadeIn key={title}>{card}</FadeIn>
+                ) : (
+                  card
+                );
+              })}
+            </SafeguardList>
           </div>
 
-          <Reveal
-            as="aside"
+          <ComplianceAside
+            {...(!useFadeIn ? { as: "aside" } : {})}
             className="rounded-[var(--radius-card)] border border-steel-200 bg-white p-7 shadow-xs lg:col-span-5"
           >
             <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy-700">
               <FiShield aria-hidden="true" />
               <span>Compliance Documentation</span>
             </div>
-            <h3 className="text-2xl font-bold text-navy-900">
-              Client Audit Packs & Manuals
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-steel-600">
-              Contract vetting and procurement teams can request our verified HSE policy documents and pre-qualification packages.
-            </p>
+            {useFadeIn ? (
+              <FadeIn>
+                <h3 className="text-2xl font-bold text-navy-900">
+                  Client Audit Packs & Manuals
+                </h3>
+              </FadeIn>
+            ) : (
+              <h3 className="text-2xl font-bold text-navy-900">
+                Client Audit Packs & Manuals
+              </h3>
+            )}
+            {useFadeIn ? (
+              <FadeIn>
+                <p className="mt-2.5 text-sm leading-relaxed text-steel-600">
+                  Contract vetting and procurement teams can request our verified HSE policy documents and pre-qualification packages.
+                </p>
+              </FadeIn>
+            ) : (
+              <p className="mt-2.5 text-sm leading-relaxed text-steel-600">
+                Contract vetting and procurement teams can request our verified HSE policy documents and pre-qualification packages.
+              </p>
+            )}
 
             <ul className="my-6 divide-y divide-steel-200 border-y border-steel-200">
               {documents.map((document) => (
@@ -143,7 +191,7 @@ export default function SafetySection() {
                 <FiArrowUpRight aria-hidden="true" className="size-4 text-steel-400" />
               </Link>
             </div>
-          </Reveal>
+          </ComplianceAside>
         </div>
       </div>
     </section>

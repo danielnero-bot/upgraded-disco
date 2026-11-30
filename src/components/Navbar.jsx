@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { gsap, useGSAP } from "../animations";
-import Reveal from "./Reveal";
 import logo from "../assets/logo1.png";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
@@ -90,11 +89,7 @@ export default function Navbar() {
   });
 
   return (
-    <Reveal
-      as="header"
-      trigger="mount"
-      y={-8}
-      duration={0.6}
+    <header
       className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md transition-all duration-200 ${
         scrolled
           ? "border-b border-steel-200 shadow-[0_1px_3px_0_rgba(7,20,38,0.04)]"
@@ -196,6 +191,6 @@ export default function Navbar() {
           </Link>
         </nav>
       </div>
-    </Reveal>
+    </header>
   );
 }
