@@ -24,5 +24,8 @@ export async function submitEnquiry(payload) {
     );
   }
 
-  return result;
+  return {
+  ...result,
+  reference_number: result.reference_number || result.reference,
+};
 }

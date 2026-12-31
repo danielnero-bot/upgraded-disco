@@ -4,7 +4,7 @@ import { FiArrowRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import FadeIn from "../components/FadeIn";
 import PageIntro from "../components/PageIntro";
-import { submitEnquiry } from "../lib/submitEnquiry";
+import { submitEnquiry } from "../lib/SubmitEnquiry";
 
 const inputClass =
   "mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
