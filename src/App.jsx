@@ -22,6 +22,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import SafetyPage from "./pages/SafetyPage";
 import ContactPage from "./pages/ContactPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import RequestQuotePage from "./pages/RequestQuotePage";
 
 function HomePage() {
   return (
@@ -120,6 +121,7 @@ function RoutedApp() {
             element={<Navigate to="/contact" replace />}
           />
           <Route path="*" element={<NotFoundPage />} />
+          <Route path="/request-quote" element={<RequestQuotePage />} />
         </Routes>
       </div>
       <Footer />

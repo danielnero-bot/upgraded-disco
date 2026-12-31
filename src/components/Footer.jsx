@@ -71,8 +71,8 @@ export default function Footer() {
                 <a className="hover:text-accent transition-colors" href="tel:+2349038869980">
                   09038869980
                 </a>
-                <a className="hover:text-accent transition-colors" href="mailto:kobbs@kobbsglobal.com">
-                  kobbs@kobbsglobal.com
+                <a className="hover:text-accent transition-colors" href="mailto:info@kobbsglobal.com">
+                  info@kobbsglobal.com
                 </a>
               </div>
             </div>

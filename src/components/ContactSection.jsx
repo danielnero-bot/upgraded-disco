@@ -29,8 +29,8 @@ const contactDetails = [
   {
     icon: FiMail,
     label: "Logistics Email",
-    value: "kobbs@kobbsglobal.com",
-    href: "mailto:kobbs@kobbsglobal.com",
+    value: "info@kobbsglobal.com",
+    href: "mailto:info@kobbsglobal.com",
   },
 ];
 
@@ -59,7 +59,7 @@ export default function ContactSection() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <a
-                href="mailto:kobbs@kobbsglobal.com?subject=Project%20quote%20request"
+                href="mailto:info@kobbsglobal.com?subject=Project%20quote%20request"
                 className="inline-flex min-h-12 items-center gap-2.5 rounded-[var(--radius-card)] bg-accent px-6 py-3 text-sm font-bold text-navy-950 shadow-xs transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span>Request a Project Quote</span>
