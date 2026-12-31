@@ -2,6 +2,7 @@ import { FiFileText, FiMapPin, FiTruck } from "react-icons/fi";
 import FadeIn from "../components/FadeIn";
 import PageIntro from "../components/PageIntro";
 import ProjectsSection from "../components/ProjectsSection";
+import image from "../assets/OIP (4).webp"
 
 const projectFactors = [
   {
@@ -28,7 +29,7 @@ export default function ProjectsPage() {
         eyebrow="Project Experience"
         title="Operational track record across Nigeria’s energy corridor."
         description="A selection of historical transportation and logistics assignments across deepwater developments, industrial fabrication yards, and maritime operations."
-        image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=85"
+        image={image}
         disableReveal
       />
       <ProjectsSection useFadeIn />
