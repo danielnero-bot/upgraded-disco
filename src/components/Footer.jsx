@@ -27,7 +27,9 @@ const footerGroups = [
       ["About Kobbs Global", "/about"],
       ["Project Experience", "/projects"],
       ["HSE Management", "/safety"],
-      ["Contact & Quotes", "/contact"],
+      ["Contact", "/contact"],
+["Request a Quote", "/request-quote"],
+["Fleet Requests", "/fleet-request"],
     ],
   },
 ];

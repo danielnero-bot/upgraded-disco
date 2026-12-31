@@ -1,32 +1,18 @@
-import { FiArrowRight, FiCheck, FiMap, FiTruck, FiTool, FiAnchor } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiTruck, FiAnchor } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import FadeIn from "./FadeIn";
 
 const capabilities = [
   {
-    icon: FiMap,
-    number: "01",
-    title: "Route surveys & journey management",
-    description: "Civil route surveys, bridge load checks, overhead clearance logs and pilot escort protocols prior to cargo movement.",
-    outcome: "Transit Feasibility",
-  },
-  {
-    icon: FiTool,
-    number: "02",
-    title: "Heavy-cargo rigging & engineering",
-    description: "Lift studies, center-of-gravity planning, spreader-beam allocation and multi-axle trailer lashing calculations.",
-    outcome: "Engineered Rigging",
-  },
-  {
     icon: FiAnchor,
-    number: "03",
+    number: "01",
     title: "Oilfield & swamp rig relocation",
     description: "Turnkey movement of land rigs, mud tanks, power packs and offshore staging packages across challenging terrains.",
     outcome: "Field Logistics",
   },
   {
     icon: FiTruck,
-    number: "04",
+    number: "02",
     title: "Dedicated fleet support",
     description: "Equipment charters, rough-terrain lifting gear, and multi-axle lowbeds supported by dedicated maintenance crews.",
     outcome: "Dedicated Charters",
@@ -67,7 +53,7 @@ export default function CapabilitiesSection() {
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2">
           {capabilities.map(({ icon: Icon, number, title, description, outcome }, index) => (
             <FadeIn
               key={number}

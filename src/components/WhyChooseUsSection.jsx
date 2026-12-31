@@ -1,4 +1,4 @@
-import { FiMapPin, FiTruck, FiTool, FiUsers } from "react-icons/fi";
+import { FiMapPin, FiTruck, FiUsers } from "react-icons/fi";
 import FadeIn from "./FadeIn";
 
 const strengths = [
@@ -19,16 +19,8 @@ const strengths = [
     label: "Engineered Transport",
   },
   {
-    icon: FiTool,
-    number: "03",
-    title: "Hands-on Field Supervision",
-    description:
-      "Rigorous journey management, pilot vehicle escorts, pre-trip inspection protocols, and continuous on-site field oversight.",
-    label: "Direct Supervision",
-  },
-  {
     icon: FiUsers,
-    number: "04",
+    number: "03",
     title: "Punctual & Compliant Delivery",
     description:
       "Transparent tracking updates, prompt mobilization schedules, active client communication, and strict regulatory compliance.",
@@ -57,7 +49,7 @@ export default function WhyChooseUsSection() {
           </FadeIn>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {strengths.map(
             ({ icon: Icon, number, title, description, label }, index) => (
               <FadeIn

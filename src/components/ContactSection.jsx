@@ -1,4 +1,5 @@
 import { FiArrowRight, FiPhone, FiMail, FiMapPin } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import FadeIn from "./FadeIn";
 
 const contactDetails = [
@@ -58,13 +59,13 @@ export default function ContactSection() {
             </FadeIn>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="mailto:info@kobbsglobal.com?subject=Project%20quote%20request"
+              <Link
+                to="/request-quote"
                 className="inline-flex min-h-12 items-center gap-2.5 rounded-[var(--radius-card)] bg-accent px-6 py-3 text-sm font-bold text-navy-950 shadow-xs transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <span>Request a Project Quote</span>
                 <FiArrowRight aria-hidden="true" className="size-4" />
-              </a>
+              </Link>
               <a
                 href="tel:+2348153222222"
                 className="inline-flex min-h-12 items-center gap-2.5 rounded-[var(--radius-card)] border border-navy-700 bg-navy-800 px-5 py-3 text-sm font-bold text-steel-200 transition-colors hover:border-steel-400 hover:bg-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

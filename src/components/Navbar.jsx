@@ -11,6 +11,7 @@ const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "HSE & Safety", href: "/safety" },
   { label: "Contact", href: "/contact" },
+  { label: "Quote", href: "/request-quote" },
 ];
 
 export default function Navbar() {
@@ -135,7 +136,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link
-            to="/contact"
+            to="/request-quote"
             className="inline-flex items-center gap-2 rounded-[var(--radius-card)] bg-accent px-5 py-2.5 text-sm font-bold text-navy-950 shadow-xs transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span>Request a Quote</span>
@@ -182,7 +183,7 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Link
-            to="/contact"
+            to="/request-quote"
             onClick={() => setMenuOpen(false)}
             className="mt-3 inline-flex items-center justify-center gap-2 rounded-[var(--radius-card)] bg-accent px-5 py-3 text-sm font-bold text-navy-950 shadow-xs transition-colors hover:bg-accent-hover active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent"
           >

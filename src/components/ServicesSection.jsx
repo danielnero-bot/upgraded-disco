@@ -158,7 +158,7 @@ export default function ServicesSection({ useFadeIn = false }) {
                       {description}
                     </p>
                     <Link
-                      to="/contact"
+                      to="/request-quote"
                       className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 transition-colors hover:text-navy-700"
                     >
                       <span>Discuss this service</span>
@@ -206,7 +206,7 @@ export default function ServicesSection({ useFadeIn = false }) {
             )}
           </div>
           <Link
-            to="/contact"
+            to="/fleet-request"
             className="inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-card)] border border-steel-200 bg-white px-5 py-2.5 text-sm font-bold text-navy-900 shadow-xs transition-colors hover:border-steel-400 hover:bg-steel-50"
           >
             <span>Submit Fleet Needs</span>
