@@ -81,7 +81,7 @@ export default function ServicesPage() {
 
           <div className="mt-10">
             <Link
-              to="/contact"
+              to="/request-quote"
               className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-[0.98]"
             >
               <span>Discuss a Requirement</span>
