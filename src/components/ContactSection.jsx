@@ -11,8 +11,20 @@ const contactDetails = [
   {
     icon: FiPhone,
     label: "Direct Dispatch Line",
-    value: "+234 (0) 803 708 0258",
-    href: "tel:+2348037080258",
+    value: "08153222222",
+    href: "tel:+2348153222222",
+  },
+  {
+    icon: FiPhone,
+    label: "Secondary Contact",
+    value: "08153522222",
+    href: "tel:+2348153522222",
+  },
+  {
+    icon: FiPhone,
+    label: "Secondary Contact",
+    value: "09038869980",
+    href: "tel:+2349038869980",
   },
   {
     icon: FiMail,
@@ -54,7 +66,7 @@ export default function ContactSection() {
                 <FiArrowRight aria-hidden="true" className="size-4" />
               </a>
               <a
-                href="tel:+2348037080258"
+                href="tel:+2348153222222"
                 className="inline-flex min-h-12 items-center gap-2.5 rounded-[var(--radius-card)] border border-navy-700 bg-navy-800 px-5 py-3 text-sm font-bold text-steel-200 transition-colors hover:border-steel-400 hover:bg-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <FiPhone aria-hidden="true" className="size-4 text-accent" />

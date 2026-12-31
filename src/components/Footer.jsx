@@ -62,8 +62,14 @@ export default function Footer() {
                 Ambassador Nne Furo Kurubo, Model Secondary School Road, Onne, Port Harcourt, Rivers State.
               </p>
               <div className="mt-3 flex flex-wrap gap-4 pt-2.5 border-t border-navy-800 font-semibold text-steel-200">
-                <a className="hover:text-accent transition-colors" href="tel:+2348037080258">
-                  +234 (0) 803 708 0258
+                <a className="hover:text-accent transition-colors" href="tel:+2348153222222">
+                  08153222222
+                </a>
+                <a className="hover:text-accent transition-colors" href="tel:+2348153522222">
+                  08153522222
+                </a>
+                <a className="hover:text-accent transition-colors" href="tel:+2349038869980">
+                  09038869980
                 </a>
                 <a className="hover:text-accent transition-colors" href="mailto:kobbs@kobbsglobal.com">
                   kobbs@kobbsglobal.com

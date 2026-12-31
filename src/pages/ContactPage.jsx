@@ -13,8 +13,20 @@ const contactMethods = [
   {
     icon: FiPhone,
     label: "Direct Dispatch Line",
-    value: "+234 (0) 803 708 0258",
-    href: "tel:+2348037080258",
+    value: "08153222222",
+    href: "tel:+2348153222222",
+  },
+  {
+    icon: FiPhone,
+    label: "Secondary Contact",
+    value: "08153522222",
+    href: "tel:+2348153522222",
+  },
+  {
+    icon: FiPhone,
+    label: "Secondary Contact",
+    value: "09038869980",
+    href: "tel:+2349038869980",
   },
   {
     icon: FiMail,
@@ -114,7 +126,7 @@ export default function ContactPage() {
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="+234 ..."
+                    placeholder="08153222222"
                     autoComplete="tel"
                     className="mt-2 h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
                   />
