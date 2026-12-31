@@ -11,7 +11,7 @@ const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "HSE & Safety", href: "/safety" },
   { label: "Contact", href: "/contact" },
-  { label: "Quote", href: "/request-quote" },
+  // { label: "Quote", href: "/request-quote" },
 ];
 
 export default function Navbar() {
