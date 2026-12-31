@@ -56,7 +56,6 @@ const services = [
 export default function ServicesSection({ useFadeIn = false }) {
   const CardGrid = useFadeIn ? "div" : Reveal;
   const CardImage = useFadeIn ? "img" : Reveal;
-  const SupportPanel = useFadeIn ? "div" : Reveal;
 
   return (
     <section id="services" className="bg-white py-24 lg:py-32">
@@ -184,35 +183,6 @@ export default function ServicesSection({ useFadeIn = false }) {
             },
           )}
         </CardGrid>
-
-        <SupportPanel
-          {...(!useFadeIn ? { as: "div" } : {})}
-          className="mt-12 flex flex-col gap-4 rounded-[var(--radius-card)] border border-steel-200 bg-steel-50 p-6 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-navy-700">
-              Additional Logistics Support
-            </p>
-            {useFadeIn ? (
-              <FadeIn>
-                <p className="mt-1 text-sm text-steel-600">
-                  Quayside marshaling, certified rigging crews, staging-yard storage, and rapid maintenance teams available on demand.
-                </p>
-              </FadeIn>
-            ) : (
-              <p className="mt-1 text-sm text-steel-600">
-                Quayside marshaling, certified rigging crews, staging-yard storage, and rapid maintenance teams available on demand.
-              </p>
-            )}
-          </div>
-          <Link
-            to="/fleet-request"
-            className="inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-card)] border border-steel-200 bg-white px-5 py-2.5 text-sm font-bold text-navy-900 shadow-xs transition-colors hover:border-steel-400 hover:bg-steel-50"
-          >
-            <span>Submit Fleet Needs</span>
-            <FiArrowRight aria-hidden="true" className="size-4 text-steel-400" />
-          </Link>
-        </SupportPanel>
       </div>
     </section>
   );

@@ -3,9 +3,7 @@ import {
   FiClipboard,
   FiUsers,
   FiAward,
-  FiArrowUpRight,
 } from "react-icons/fi";
-import { Link } from "react-router-dom";
 import FadeIn from "./FadeIn";
 import Reveal from "./Reveal";
 
@@ -27,19 +25,11 @@ const safeguards = [
   },
 ];
 
-const documents = [
-  "Corporate HSE Management Manual",
-  "Standard Journey Management Plan Template",
-  "Project Risk Assessment Matrix (RAM)",
-  "Nigerian Content Compliance Dossier",
-];
-
 export default function SafetySection({ useFadeIn = false }) {
   const BannerWrapper = useFadeIn ? "div" : Reveal;
   const BannerCopy = useFadeIn ? FadeIn : Reveal;
   const HeadingWrapper = useFadeIn ? "div" : Reveal;
   const SafeguardList = useFadeIn ? "div" : Reveal;
-  const ComplianceAside = useFadeIn ? "aside" : Reveal;
 
   return (
     <section id="safety" className="border-y border-steel-200 bg-steel-50 py-24 lg:py-32">
@@ -67,9 +57,8 @@ export default function SafetySection({ useFadeIn = false }) {
           </span>
         </BannerWrapper>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-7">
-            <HeadingWrapper {...(!useFadeIn ? { as: "div", stagger: 0.08 } : {})}>
+        <div className="space-y-6">
+          <HeadingWrapper {...(!useFadeIn ? { as: "div", stagger: 0.08 } : {})}>
               <div className="mb-3 inline-flex items-center gap-2 rounded-[var(--radius-card)] border border-steel-200 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy-800 shadow-xs">
                 <span className="size-1.5 rounded-full bg-accent" />
                 <span>Field HSE Governance</span>
@@ -128,70 +117,6 @@ export default function SafetySection({ useFadeIn = false }) {
                 );
               })}
             </SafeguardList>
-          </div>
-
-          <ComplianceAside
-            {...(!useFadeIn ? { as: "aside" } : {})}
-            className="rounded-[var(--radius-card)] border border-steel-200 bg-white p-7 shadow-xs lg:col-span-5"
-          >
-            <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy-700">
-              <FiShield aria-hidden="true" />
-              <span>Compliance Documentation</span>
-            </div>
-            {useFadeIn ? (
-              <FadeIn>
-                <h3 className="text-2xl font-bold text-navy-900">
-                  Client Audit Packs & Manuals
-                </h3>
-              </FadeIn>
-            ) : (
-              <h3 className="text-2xl font-bold text-navy-900">
-                Client Audit Packs & Manuals
-              </h3>
-            )}
-            {useFadeIn ? (
-              <FadeIn>
-                <p className="mt-2.5 text-sm leading-relaxed text-steel-600">
-                  Contract vetting and procurement teams can request our verified HSE policy documents and pre-qualification packages.
-                </p>
-              </FadeIn>
-            ) : (
-              <p className="mt-2.5 text-sm leading-relaxed text-steel-600">
-                Contract vetting and procurement teams can request our verified HSE policy documents and pre-qualification packages.
-              </p>
-            )}
-
-            <ul className="my-6 divide-y divide-steel-200 border-y border-steel-200">
-              {documents.map((document) => (
-                <li
-                  key={document}
-                  className="flex items-center justify-between gap-3 py-3.5 text-xs"
-                >
-                  <span className="font-semibold text-navy-900">{document}</span>
-                  <span className="shrink-0 rounded-[var(--radius-card)] bg-steel-100 px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-navy-700">
-                    Available
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-col gap-3">
-              <Link
-                to="/safety"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-card)] bg-accent px-4 py-2.5 text-sm font-bold text-navy-950 shadow-xs transition-colors hover:bg-accent-hover active:scale-[0.98]"
-              >
-                <span>View HSE Policies</span>
-                <FiArrowUpRight aria-hidden="true" className="size-4" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-card)] border border-steel-200 bg-white px-4 py-2.5 text-sm font-bold text-navy-900 transition-colors hover:border-steel-400 hover:bg-steel-50"
-              >
-                <span>Request Verification Package</span>
-                <FiArrowUpRight aria-hidden="true" className="size-4 text-steel-400" />
-              </Link>
-            </div>
-          </ComplianceAside>
         </div>
       </div>
     </section>
