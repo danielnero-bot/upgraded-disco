@@ -1,47 +1,38 @@
-
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+// FadeIn.jsx
+import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function FadeIn({
-  children,
-  className = "",
-  delay = 0,
-  duration = 0.8,
-  y = 35,
-  once = true,
-}) {
-  const elementRef = useRef(null);
+gsap.registerPlugin(ScrollTrigger);
 
-  useGSAP(
-    () => {
+export default function FadeIn({ children, y = 24, delay = 0, className = "" }) {
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
       gsap.fromTo(
-        elementRef.current,
-        {
-          opacity: 0,
-          y,
-        },
+        ref.current,
+        { opacity: 0, y },
         {
           opacity: 1,
           y: 0,
-          duration,
+          duration: 0.7,
           delay,
-          ease: "power3.out",
+          ease: "power2.out",
           scrollTrigger: {
-            trigger: elementRef.current,
-            start: "top 88%",
-            toggleActions: once
-              ? "play none none none"
-              : "play none none reverse",
+            trigger: ref.current,
+            start: "top 85%",
+            // enter, leave, re-enter, leave-back
+            toggleActions: "play reverse play reverse",
           },
         }
       );
-    },
-    { scope: elementRef }
-  );
+    }, ref);
+    return () => ctx.revert();
+  }, [y, delay]);
 
   return (
-    <div ref={elementRef} className={className}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
