@@ -97,7 +97,7 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className="mt-1 shrink-0 text-blue-600"
                   />
-                  Ambassador Nne Furo Kurubo, Model Secondary School Road, Onne, Port Harcourt, Rivers State.
+                  Rivers State / Yobe State
                 </p>
               </figcaption>
             </figure>

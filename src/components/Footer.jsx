@@ -61,7 +61,7 @@ export default function Footer() {
                 Registered Operations Hub
               </p>
               <p className="mt-1 font-medium text-steel-200">
-                Ambassador Nne Furo Kurubo, Model Secondary School Road, Onne, Port Harcourt, Rivers State.
+                Rivers State / Yobe State
               </p>
               <div className="mt-3 flex flex-wrap gap-4 pt-2.5 border-t border-navy-800 font-semibold text-steel-200">
                 <a className="hover:text-accent transition-colors" href="tel:+2348153222222">

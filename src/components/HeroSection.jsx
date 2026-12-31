@@ -16,8 +16,8 @@ const operationalFacts = [
   {
     icon: FiCompass,
     label: "Registered Hub",
-    value: "Ambassador Nne Furo Kurubo, Model Secondary School Road",
-    detail: "Onne, Port Harcourt, Rivers State",
+    value: "Rivers State / Yobe State",
+    detail: "Nigeria",
   },
   {
     icon: FiTruck,

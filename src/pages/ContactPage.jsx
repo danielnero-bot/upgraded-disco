@@ -9,8 +9,7 @@ const contactMethods = [
   {
     icon: FiMapPin,
     label: "Operations Base",
-    value:
-      "Ambassador Nne Furo Kurubo, Model Secondary School Road, Onne, Port Harcourt, Rivers State.",
+    value: "Rivers State / Yobe State",
   },
   {
     icon: FiPhone,

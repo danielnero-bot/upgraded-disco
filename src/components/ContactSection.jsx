@@ -6,8 +6,7 @@ const contactDetails = [
   {
     icon: FiMapPin,
     label: "Operations Address",
-    value:
-      "Ambassador Nne Furo Kurubo, Model Secondary School Road, Onne, Port Harcourt, Rivers State.",
+    value: "Rivers State / Yobe State",
   },
   {
     icon: FiPhone,
